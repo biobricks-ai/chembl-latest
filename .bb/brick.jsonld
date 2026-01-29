@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/csvw",
+    {
+      "schema": "https://schema.org/",
+      "dcat": "http://www.w3.org/ns/dcat#",
+      "dcterms": "http://purl.org/dc/terms/",
+      "prov": "http://www.w3.org/ns/prov#"
+    }
+  ],
+  "@type": "schema:Dataset",
+  "schema:name": "chembl-latest",
+  "schema:description": "ChEMBL is a manually curated database of bioactive molecules with drug-like properties. It brings together chemical, bioactivity and genomic data to aid the translation of genomic information into effective new medicines. This BioBrick provides a denormalized view of the ChEMBL database, joining Molecule Dictionary, Compound Structures, Activities, Assays, and Target Dictionary. It contains chemical structures (SMILES, InChI) linked to biological targets and measured activity values (IC50, Ki, etc.) from various assays. The data covers a wide range of species (Human, Mouse, Rat, etc.) and contains millions of bioactivity records. It is useful for drug discovery, toxicology, and QSAR modeling.",
+  "schema:keywords": ["toxicology", "chemistry", "pharmacology", "drug discovery", "bioactivity", "binding affinity"],
+  "dcterms:license": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "schema:dateCreated": "2026-01-29",
+  "schema:version": "1.0.0",
+  "schema:creator": {"@type": "schema:Organization", "schema:name": "BioBricks.ai"},
+  "dcat:distribution": [{
+    "@type": "dcat:Distribution",
+    "dcat:downloadURL": "brick/data.parquet",
+    "dcat:mediaType": "application/x-parquet"
+  }]
+}

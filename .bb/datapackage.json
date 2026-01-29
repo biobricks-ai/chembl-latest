@@ -1,0 +1,115 @@
+{
+  "@context": "http://www.w3.org/ns/csvw",
+  "tables": [{
+    "url": "brick/data.parquet",
+    "tableSchema": {
+      "columns": [
+        {
+          "name": "chembl_id",
+          "titles": "ChEMBL ID",
+          "dc:description": "Unique identifier for the molecule in ChEMBL",
+          "datatype": "string",
+          "required": true
+        },
+        {
+          "name": "canonical_smiles",
+          "titles": "Canonical SMILES",
+          "dc:description": "Canonical SMILES representation of the molecule",
+          "datatype": "string",
+          "propertyUrl": "http://semanticscience.org/resource/CHEMINF_000018",
+          "required": true
+        },
+        {
+          "name": "standard_inchi",
+          "titles": "Standard InChI",
+          "dc:description": "Standard InChI string",
+          "datatype": "string",
+          "propertyUrl": "http://semanticscience.org/resource/CHEMINF_000113"
+        },
+        {
+          "name": "standard_inchi_key",
+          "titles": "Standard InChI Key",
+          "dc:description": "Hashed InChI Key",
+          "datatype": "string",
+          "propertyUrl": "http://semanticscience.org/resource/CHEMINF_000059"
+        },
+        {
+          "name": "activity_id",
+          "titles": "Activity ID",
+          "dc:description": "Unique identifier for the activity measurement",
+          "datatype": "integer"
+        },
+        {
+          "name": "standard_type",
+          "titles": "Standard Type",
+          "dc:description": "Type of activity measured (e.g., IC50, Ki)",
+          "datatype": "string"
+        },
+        {
+          "name": "standard_relation",
+          "titles": "Standard Relation",
+          "dc:description": "Relation symbol (e.g., =, >, <)",
+          "datatype": "string"
+        },
+        {
+          "name": "standard_value",
+          "titles": "Standard Value",
+          "dc:description": "Measured activity value",
+          "datatype": "number",
+          "propertyUrl": "http://purl.obolibrary.org/obo/OBI_0001927"
+        },
+        {
+          "name": "standard_units",
+          "titles": "Standard Units",
+          "dc:description": "Units of the measured activity value (e.g., nM)",
+          "datatype": "string"
+        },
+        {
+          "name": "pchembl_value",
+          "titles": "pChEMBL Value",
+          "dc:description": "Negative log of the molar activity value (-logM)",
+          "datatype": "number"
+        },
+        {
+          "name": "assay_id",
+          "titles": "Assay ID",
+          "dc:description": "Unique identifier for the assay",
+          "datatype": "integer"
+        },
+        {
+          "name": "assay_description",
+          "titles": "Assay Description",
+          "dc:description": "Description of the assay",
+          "datatype": "string"
+        },
+        {
+          "name": "assay_type",
+          "titles": "Assay Type",
+          "dc:description": "Type of assay (e.g., B for Binding, F for Functional)",
+          "datatype": "string"
+        },
+        {
+          "name": "target_chembl_id",
+          "titles": "Target ChEMBL ID",
+          "dc:description": "Unique identifier for the target",
+          "datatype": "string"
+        },
+        {
+          "name": "target_name",
+          "titles": "Target Name",
+          "dc:description": "Preferred name of the target",
+          "datatype": "string"
+        },
+        {
+          "name": "target_organism",
+          "titles": "Target Organism",
+          "dc:description": "Organism of the target",
+          "datatype": "string"
+        }
+      ],
+      "primaryKey": "activity_id",
+      "aboutUrl": "http://identifiers.org/chembl.activity/{activity_id}"
+    }
+  }],
+  "dc:conformsTo": "http://www.w3.org/ns/csvw"
+}
