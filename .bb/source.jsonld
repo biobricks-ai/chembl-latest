@@ -1,0 +1,53 @@
+{
+  "@context": "../../context/source.context.jsonld",
+  "@type": "dcat:Dataset",
+  "@id": "https://biobricks.ai/bricks/chembl-latest",
+  "dcterms:title": "ChEMBL Database (latest SQLite release)",
+  "dcterms:description": "A BioBricks brick that downloads the latest ChEMBL SQLite release (chembl_<version>_sqlite.tar.gz) from the EMBL-EBI ChEMBL FTP mirror and builds a denormalized parquet view joining Molecule Dictionary, Compound Structures, Activities, Assays, and Target Dictionary. ChEMBL is a manually curated database of bioactive molecules with drug-like properties published by EMBL-EBI. Data is sourced directly from the authoritative ChEMBL distribution.",
+  "dcterms:license": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "dcterms:creator": "European Bioinformatics Institute (EMBL-EBI), ChEMBL group",
+  "dcterms:publisher": "EMBL-EBI",
+  "dcterms:identifier": "https://ftp.ebi.ac.uk/pub/databases/chembl/ChEMBLdb/latest/",
+  "dcterms:bibliographicCitation": "Gaulton, A., et al. (2012). ChEMBL: a large-scale bioactivity database for drug discovery. Nucleic Acids Research, 40(D1), D1100-D1107.",
+  "biobricks:licenseName": "CC BY-SA 3.0 Unported",
+  "biobricks:licenseClass": "share-alike",
+  "biobricks:merckCommercialUse": "conditional",
+  "biobricks:licenseEvidence": [
+    {
+      "source": "stages/01_download.py",
+      "quote": "base_url = \"https://ftp.ebi.ac.uk/pub/databases/chembl/ChEMBLdb/latest/\" ... match = re.search(r'href=\"(chembl_\\d+_sqlite\\.tar\\.gz)\"', content)",
+      "confidence": "high"
+    },
+    {
+      "source": "https://chembl.gitbook.io/chembl-interface-documentation/about",
+      "quote": "The ChEMBL data is made available on a Creative Commons Attribution-Share Alike 3.0 Unported License.",
+      "confidence": "high"
+    },
+    {
+      "source": ".bb/brick.jsonld and .bb/provenance.jsonld (existing brick metadata)",
+      "quote": "\"dcterms:license\": \"https://creativecommons.org/licenses/by-sa/3.0/\" ... \"dcterms:accessRights\": \"Creative Commons Attribution-ShareAlike 3.0 Unported License\"",
+      "confidence": "high"
+    }
+  ],
+  "biobricks:reviewed": false,
+  "biobricks:reviewNotes": "Determined by the BioBricks licensing-provenance annotation agent (Claude, slice items[240:246]). The download stage pulls the ChEMBL SQLite release directly from the authoritative EMBL-EBI FTP mirror. ChEMBL is published under CC BY-SA 3.0 Unported (confirmed on the official ChEMBL interface documentation and in the pre-existing .bb/brick.jsonld). Class = share-alike (copyleft). Commercial use is permitted by CC BY-SA but is conditioned on attribution and same-license redistribution of derivatives, so merckCommercialUse is set to conditional. HUMAN REVIEW: confirm the contract's redistribution model can satisfy the CC BY-SA 3.0 share-alike obligation; if the contract treats share-alike as commercially permitted, this may be upgraded to permitted.",
+  "prov:wasDerivedFrom": [
+    {
+      "@type": "dcat:Dataset",
+      "@id": "https://ftp.ebi.ac.uk/pub/databases/chembl/ChEMBLdb/latest/",
+      "dcterms:title": "ChEMBL Database (SQLite release)",
+      "dcterms:license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "dcterms:publisher": "EMBL-EBI",
+      "dcat:landingPage": "https://www.ebi.ac.uk/chembl/",
+      "dcat:downloadURL": "https://ftp.ebi.ac.uk/pub/databases/chembl/ChEMBLdb/latest/"
+    }
+  ],
+  "prov:wasGeneratedBy": {
+    "@type": "prov:Activity",
+    "prov:wasAssociatedWith": "BioBricks licensing-provenance annotation agent (Claude, slice items[240:246])",
+    "prov:endedAtTime": {
+      "@type": "xsd:dateTime",
+      "@value": "2026-08-05T00:00:00Z"
+    }
+  }
+}
